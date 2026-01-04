@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Birthday 🎉</title>
+    <title>Tran Ssii</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 60px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4d6d;
+            margin-bottom: 20px;
+        }
+
+        #message {
+            font-size: 20px;
+            color: #333;
+            min-height: 30px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4d6d;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e63950;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-10px) rotate(0deg);
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎂 Happy Birthday 🎉</h1>
+ <h1>Nguyen Thi Ngoc Tran (-Ssiiii)</h1>
+    <div id="message"></div>
+    <button onclick="start()">Bấm dô đây i nòooo 🎁</button>
+</div>
+
+<script>
+    const text = "Hè hè, mong Tran-ssi có một ngày thiệt nhiều niềm dui, hạnh phúc mũy moãn. Ngày càng chăm chỉ, đạt nhiều điều may mắn, dù có thử thách đến đâu cũng nhẹ nhàng, nhìn nhận, chấp nhận, ròi nhếch mép bước qua:). Toi mong cô có thể để ý nhiều thứ hơn ở xung quanh cô, bic trân trọng nhiều nhiều thứ vẫn đang bên cạnh. Hmmm nói dậy đó, 	ĐỌC và NGẪM nó thật kĩ cho toi!!!!. E hèm.. sanh nhậc zui zẻ nhoa 💖. (p/s: đoán chắc thư này gửi là bà đang mơ (hoặc hong:>), nhưng khẳng định ko quên 4/1 đâu nhé, chỉ là muốn cho bất ngờ cúi ngày thoi hì :33)";
+    let index = 0;
+
+    function start() {
+        document.getElementById("message").innerHTML = "";
+        index = 0;
+        typeWriter();
+        createConfetti();
+    }
+
+    function typeWriter() {
+        if (index < text.length) {
+            document.getElementById("message").innerHTML += text.charAt(index);
+            index++;
+            setTimeout(typeWriter, 70);
+        }
+    }
+
+    function createConfetti() {
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement("div");
+            confetti.className = "confetti";
+            confetti.style.left = Math.random() * window.innerWidth + "px";
+            confetti.style.backgroundColor =
+                "hsl(" + Math.random() * 360 + ",100%,60%)";
+            confetti.style.animationDuration =
+                2 + Math.random() * 3 + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => confetti.remove(), 4000);
+        }
+    }
+</script>
+
+</body>
+</html>
